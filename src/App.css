@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --macos-background: 246 246 246;
+    --macos-sidebar: 241 241 246;
+    --macos-content: 255 255 255;
+    --macos-border: 220 220 225;
+    --macos-text-primary: 0 0% 13%;
+    --macos-text-secondary: 0 0% 38%;
+    --macos-text-tertiary: 0 0% 58%;
+    --macos-accent: 211 100% 50%;
+    --macos-accent-hover: 211 100% 45%;
+    --macos-accent-light: 211 100% 96%;
+    --macos-red: 355 82% 55%;
+    --macos-yellow: 45 100% 51%;
+    --macos-green: 145 65% 45%;
+    --macos-gray: 0 0% 58%;
+    --macos-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --macos-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --macos-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --macos-radius-sm: 4px;
+    --macos-radius: 8px;
+    --macos-radius-lg: 12px;
+    --macos-radius-xl: 16px;
+    --background: var(--macos-background);
+    --foreground: var(--macos-text-primary);
+    --primary: var(--macos-accent);
+    --primary-foreground: 0 0% 100%;
+    --border: var(--macos-border);
+    --ring: var(--macos-accent);
+    --radius: var(--macos-radius);
+  }
+
+  .dark {
+    --macos-background: 30 30 30;
+    --macos-sidebar: 40 40 42;
+    --macos-content: 44 44 46;
+    --macos-border: 58 58 60;
+    --macos-text-primary: 0 0% 95%;
+    --macos-text-secondary: 0 0% 75%;
+    --macos-text-tertiary: 0 0% 60%;
+    --macos-accent: 211 100% 60%;
+    --macos-accent-hover: 211 100% 65%;
+    --macos-accent-light: 211 50% 25%;
+    --macos-red: 355 82% 65%;
+    --macos-yellow: 45 100% 61%;
+    --macos-green: 145 65% 55%;
+    --macos-gray: 0 0% 68%;
+    --macos-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --macos-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --macos-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --background: var(--macos-background);
+    --foreground: var(--macos-text-primary);
+    --primary: var(--macos-accent);
+    --border: var(--macos-border);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  html,
+  body {
+    background-color: rgb(var(--macos-background));
+    color: hsl(var(--macos-text-primary));
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'SF Pro Text', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .App {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  -webkit-app-region: no-drag;
+}
+
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  -webkit-app-region: no-drag;
+}
+
+.traffic-light::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.traffic-light:hover::before {
+  opacity: 0.8;
+}
+
+.traffic-light.close {
+  background-color: #FF5F57;
+}
+
+.traffic-light.minimize {
+  background-color: #FEBC2E;
+}
+
+.traffic-light.maximize {
+  background-color: #28C840;
+}
+
+.traffic-light.close:hover::before {
+  content: '✕';
+  font-size: 8px;
+  color: #8B0000;
+  font-weight: bold;
+}
+
+.traffic-light.minimize:hover::before {
+  content: '−';
+  font-size: 10px;
+  color: #8B5A00;
+  font-weight: bold;
+}
+
+.traffic-light.maximize:hover::before {
+  content: '↗';
+  font-size: 7px;
+  color: #0B6623;
+  font-weight: bold;
+}
+
+.titlebar {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-app-region: drag;
+  background: rgba(var(--macos-background), 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.titlebar button,
+.titlebar a,
+.titlebar input,
+.titlebar select {
+  -webkit-app-region: no-drag;
+}
+
+.macos-sidebar {
+  background: rgba(var(--macos-sidebar), 0.95);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-right: 1px solid rgb(var(--macos-border));
+}
+
+.macos-content {
+  background: rgb(var(--macos-content));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+  background-clip: padding-box;
+}
+
+.macos-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.macos-hover:hover {
+  transform: translateY(-1px);
+}
+
+.macos-button {
+  border-radius: var(--macos-radius);
+  font-weight: 500;
+  transition: all 0.15s ease;
+  letter-spacing: -0.01em;
+}
+
+.macos-button-primary {
+  background: hsl(var(--macos-accent));
+  color: white;
+}
+
+.macos-button-primary:hover {
+  background: hsl(var(--macos-accent-hover));
+}
+
+.macos-button-secondary {
+  background: rgba(0, 0, 0, 0.05);
+  color: hsl(var(--macos-text-primary));
+}
+
+.macos-button-secondary:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.macos-card {
+  background: rgb(var(--macos-content));
+  border: 1px solid rgb(var(--macos-border));
+  border-radius: var(--macos-radius-lg);
+  box-shadow: var(--macos-shadow-sm);
+  transition: all 0.2s ease;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(80px) rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg) translateX(80px) rotate(-360deg);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 4s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 12s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*:focus-visible {
+  outline: 2px solid hsl(var(--macos-accent));
+  outline-offset: 2px;
+}
+
+[data-radix-collection-item] {
+  text-decoration: none !important;
+}
+
+button[data-radix-collection-item] {
+  text-decoration: none !important;
+}
+
+button[data-radix-collection-item]:hover {
+  text-decoration: none !important;
+}

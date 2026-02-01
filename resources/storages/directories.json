@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "user-caches",
+      "name": "User Caches",
+      "description": "User caches are temporary files created by applications to speed up their performance.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/Library/Caches/"
+      ]
+    },
+    {
+      "id": "user-logs",
+      "name": "User Logs",
+      "description": "User logs are files created by applications to record their activity and errors.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-logs-icon.png",
+      "locations": [
+        "~/Library/Logs/"
+      ]
+    },
+    {
+      "id": "system-caches",
+      "name": "System Caches",
+      "description": "System caches are temporary files created by the operating system to speed up its performance.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "/Library/Caches/"
+      ]
+    },
+    {
+      "id": "system-logs",
+      "name": "System Logs",
+      "description": "System logs are files created by the operating system to record its activity and errors.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-logs-icon.png",
+      "locations": [
+        "/Library/Logs/"
+      ]
+    },
+    {
+      "id": "diagnostic-reports",
+      "name": "Diagnostic Reports",
+      "description": "Crash reports and diagnostic files from apps. Safe to remove; new reports are generated when needed.",
+      "homepage": "https://support.apple.com/en-us/HT202663",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-logs-icon.png",
+      "locations": [
+        "~/Library/Logs/DiagnosticReports/"
+      ]
+    },
+    {
+      "id": "xcode-derived-data",
+      "name": "Xcode Derived Data",
+      "description": "Xcode build cache and indexes. Deleting frees space; Xcode will rebuild on next open.",
+      "homepage": "https://developer.apple.com/documentation/xcode",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/Library/Developer/Xcode/DerivedData/"
+      ]
+    },
+    {
+      "id": "xcode-archives",
+      "name": "Xcode Archives",
+      "description": "Old app archives from Xcode. Remove if you no longer need them for distribution or debugging.",
+      "homepage": "https://developer.apple.com/documentation/xcode",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/Library/Developer/Xcode/Archives/"
+      ]
+    },
+    {
+      "id": "ios-simulator",
+      "name": "iOS Simulator",
+      "description": "iOS Simulator runtimes and device data. Can be very large. Safe to remove; Xcode will re-download runtimes if needed.",
+      "homepage": "https://developer.apple.com/documentation/xcode",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/Library/Developer/CoreSimulator/"
+      ]
+    },
+    {
+      "id": "saved-application-state",
+      "name": "Saved Application State",
+      "description": "Saved window positions and app state. Clearing resets restore state; apps will open with default layout.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/Library/Saved Application State/"
+      ]
+    },
+    {
+      "id": "crash-reporter",
+      "name": "Crash Reporter",
+      "description": "User crash reports and diagnostic data. Safe to remove; new reports are generated when needed.",
+      "homepage": "https://support.apple.com/en-us/HT202663",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-logs-icon.png",
+      "locations": [
+        "~/Library/Application Support/CrashReporter/"
+      ]
+    },
+    {
+      "id": "homebrew-cache",
+      "name": "Homebrew Cache",
+      "description": "Cached downloads and build artifacts from Homebrew. Safe to remove; brew will re-download when needed.",
+      "homepage": "https://docs.brew.sh",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/Library/Caches/Homebrew/"
+      ]
+    },
+    {
+      "id": "npm-cache",
+      "name": "npm Cache",
+      "description": "Node.js package cache. Safe to remove; npm will re-download packages when needed.",
+      "homepage": "https://docs.npmjs.com/cli/v8/commands/npm-cache",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/.npm/"
+      ]
+    },
+    {
+      "id": "yarn-cache",
+      "name": "Yarn Cache",
+      "description": "Yarn package cache. Safe to remove; Yarn will re-download packages when needed.",
+      "homepage": "https://yarnpkg.com/features/offline-cache",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/.yarn/cache/",
+        "~/.yarn/berry/cache/"
+      ]
+    },
+    {
+      "id": "gradle-caches",
+      "name": "Gradle Caches",
+      "description": "Gradle build and dependency cache (Android/Java). Safe to remove; builds will re-download dependencies.",
+      "homepage": "https://docs.gradle.org/current/userguide/dependency_management.html",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/.gradle/caches/"
+      ]
+    },
+    {
+      "id": "pub-cache",
+      "name": "Pub Cache (Dart/Flutter)",
+      "description": "Dart and Flutter package cache. Safe to remove; pub get will re-download packages.",
+      "homepage": "https://dart.dev/tools/pub/cache",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/.pub-cache/"
+      ]
+    },
+    {
+      "id": "maven-repository",
+      "name": "Maven Repository",
+      "description": "Maven/Java dependency cache. Safe to remove; Maven will re-download artifacts on next build.",
+      "homepage": "https://maven.apache.org/settings.html",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-system-caches-icon.png",
+      "locations": [
+        "~/.m2/repository/"
+      ]
+    },
+    {
+      "id": "cargo-cache",
+      "name": "Cargo Cache (Rust)",
+      "description": "Rust Cargo package and git cache. Safe to remove; cargo will re-download on next build.",
+      "homepage": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-caches-icon.png",
+      "locations": [
+        "~/.cargo/registry/",
+        "~/.cargo/git/"
+      ]
+    },
+    {
+      "id": "broken-login-items",
+      "name": "Broken Login Items",
+      "description": "Broken login items are applications or services that are set to start automatically when you log in, but are no longer available.",
+      "homepage": "https://support.apple.com/en-us/HT201236",
+      "image": "https://support.apple.com/library/content/dam/edam/applecare/images/en_US/macos/macos-login-items-icon.png",
+      "locations": [
+        "~/Library/LaunchAgents/",
+        "~/Library/LaunchDaemons/"
+      ]
+    }
+  ]
+}
