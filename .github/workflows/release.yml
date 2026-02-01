@@ -8,6 +8,8 @@ on:
 jobs:
   release-mac:
     runs-on: macos-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +31,6 @@ jobs:
           files: |
             dist-electron/*.dmg
             dist-electron/*.zip
-          generate_release_notes: true
+          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
