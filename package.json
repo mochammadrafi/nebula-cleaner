@@ -58,6 +58,7 @@
   "build": {
     "appId": "com.nebula.app",
     "productName": "Nebula",
+    "publish": null,
     "compression": "maximum",
     "asar": true,
     "asarUnpack": [],
